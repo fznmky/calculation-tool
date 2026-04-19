@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Astratech — Fastener Pricing Tool</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div class="app">
+
+    <!-- ── Sidebar ─────────────────────────────────────────────────────────── -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-mark">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+            </div>
+            <div>
+                <div class="logo-text">ASTRATECH</div>
+                <div class="logo-sub">Pricing Intelligence</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">Menu</div>
+            <a class="nav-item active" data-screen="dashboard" href="#">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                Dashboard
+            </a>
+            <a class="nav-item" data-screen="calculator" href="#">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="11" y2="10"/><line x1="13" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="11" y2="14"/><line x1="13" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="11" y2="18"/><line x1="13" y1="18" x2="16" y2="18"/></svg>
+                Price Calculator
+            </a>
+            <a class="nav-item" data-screen="reverse-calculator" href="#">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12H3"/><path d="M8 7L3 12l5 5"/><path d="M16 17l5-5-5-5"/></svg>
+                Reverse Calculator
+            </a>
+            <a class="nav-item" data-screen="materials" href="#">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                Materials
+            </a>
+            <a class="nav-item" data-screen="product-types" href="#">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                Product Types
+            </a>
+            <a class="nav-item" data-screen="settings" href="#">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                Settings
+            </a>
+            <a class="nav-item" data-screen="history" href="#">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                History
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="server-status">
+                <span class="status-dot" id="status-dot"></span>
+                <span id="status-text" class="text-muted" style="font-size:11px;">Connecting…</span>
+            </div>
+            <div class="text-muted" style="font-size:10px; margin-top:4px;">astratechsolutions.net</div>
+        </div>
+    </aside>
+
+    <!-- ── Main Content ──────────────────────────────────────────────────────── -->
+    <main class="main-content">
+
+        <!-- ── Dashboard ──────────────────────────────────────────────────── -->
+        <section id="screen-dashboard" class="screen active">
+            <div class="screen-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <div class="text-muted" style="font-size:13px; margin-top:2px;">Fastener export price calculator — India to EU/UK/US</div>
+                </div>
+                <button class="btn btn-primary" onclick="navigateTo('calculator')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    New Calculation
+                </button>
+            </div>
+
+            <div id="dashboard-stats" class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="color:#60A5FA; background:rgba(96,165,250,0.12);">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/></svg>
+                    </div>
+                    <div class="stat-value mono" id="stat-month">—</div>
+                    <div class="stat-label">This Month</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color:#A78BFA; background:rgba(167,139,250,0.12);">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                    </div>
+                    <div class="stat-value mono" id="stat-total">—</div>
+                    <div class="stat-label">Total Quotes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color:#34D399; background:rgba(52,211,153,0.12);">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div class="stat-value" id="stat-last-calc">—</div>
+                    <div class="stat-label">Last Calculation</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color:var(--accent); background:var(--accent-dim);">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <div class="stat-value" id="stat-mat-update">—</div>
+                    <div class="stat-label">Rates Updated</div>
+                </div>
+            </div>
+
+            <!-- Quick Reference -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px;">
+                <div class="card">
+                    <div class="card-header">Recent Calculations</div>
+                    <div id="dashboard-recent">
+                        <div class="empty-state">No calculations yet. <a href="#" onclick="navigateTo('calculator')">Start one →</a></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">Live Exchange Rates</div>
+                    <div id="dashboard-rates"><div class="loading">Loading…</div></div>
+                </div>
+            </div>
+
+            <!-- Pricing Methodology -->
+            <div class="card" style="margin-top:20px;">
+                <div class="card-header">How Pricing Works — Bottom-Up Factory Costing</div>
+                <div class="pricing-phases">
+
+                    <div class="pp-phase">
+                        <div class="pp-phase-icon" style="color:#C8A04A;background:rgba(200,160,74,0.1);border-color:rgba(200,160,74,0.2);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/>
+                            </svg>
+                        </div>
+                        <div class="pp-phase-name">Manufacturing</div>
+                        <div class="pp-phase-items">
+                            <span>Weight</span><span>Material</span><span>Process</span><span>Heat Treat</span><span>Plating</span><span>Packaging</span>
+                        </div>
+                        <div class="pp-badge" style="background:rgba(200,160,74,0.1);color:#C8A04A;">Steps 1 – 8</div>
+                    </div>
+
+                    <div class="pp-arrow">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+
+                    <div class="pp-phase">
+                        <div class="pp-phase-icon" style="color:#60A5FA;background:rgba(96,165,250,0.1);border-color:rgba(96,165,250,0.2);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+                            </svg>
+                        </div>
+                        <div class="pp-phase-name">India Sourcing</div>
+                        <div class="pp-phase-items">
+                            <span>Mfg Margin</span><span>Inspection</span><span>Transport</span><span>Sourcing Fee</span>
+                        </div>
+                        <div class="pp-badge" style="background:rgba(96,165,250,0.1);color:#60A5FA;">Steps 9 – 10</div>
+                    </div>
+
+                    <div class="pp-arrow">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+
+                    <div class="pp-phase">
+                        <div class="pp-phase-icon" style="color:#34D399;background:rgba(52,211,153,0.1);border-color:rgba(52,211,153,0.2);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                        </div>
+                        <div class="pp-phase-name">Export &amp; FX</div>
+                        <div class="pp-phase-items">
+                            <span>Freight</span><span>Customs</span><span>Insurance</span><span>FX Conversion</span>
+                        </div>
+                        <div class="pp-badge" style="background:rgba(52,211,153,0.1);color:#34D399;">Steps 11 – 12</div>
+                    </div>
+
+                    <div class="pp-arrow">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+
+                    <div class="pp-phase pp-phase-final">
+                        <div class="pp-phase-icon" style="color:#C8A04A;background:rgba(200,160,74,0.15);border-color:rgba(200,160,74,0.4);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        <div class="pp-phase-name" style="color:var(--accent);">Customer Price</div>
+                        <div class="pp-phase-items">
+                            <span>Your Margin</span><span>EUR / USD / GBP</span>
+                        </div>
+                        <div class="pp-badge" style="background:var(--accent-dim);color:var(--accent);border-color:var(--border-accent);">Steps 13 – 14</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Calculator ─────────────────────────────────────────────────── -->
+        <section id="screen-calculator" class="screen">
+            <div class="screen-header">
+                <div>
+                    <h1>Price Calculator</h1>
+                    <div class="text-muted" style="font-size:13px; margin-top:2px;">Fill in the form — all cost components calculate automatically</div>
+                </div>
+                <div class="header-actions">
+                    <span id="calc-status" class="calc-status-badge"></span>
+                </div>
+            </div>
+            <div class="calculator-layout">
+
+                <!-- Left: Inputs -->
+                <div class="calc-inputs card">
+                    <form id="calc-form" autocomplete="off" onsubmit="return false;">
+
+                        <div class="form-section-label">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                            Product
+                        </div>
+
+                        <div class="form-group">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                                <label style="margin-bottom:0;">Product Type <span class="req">*</span></label>
+                                <button type="button" class="btn btn-sm" onclick="window.openAddProductTypeModal && window.openAddProductTypeModal()" style="font-size:10px; padding: 2px 6px; background: rgba(96, 165, 250, 0.1); color: #60A5FA; border: none;">+ Add</button>
+                            </div>
+                            <div class="cmb-wrap" id="f-productType"></div>
+                        </div>
+
+                        <div class="form-group" id="standard-group">
+                            <label>Standard</label>
+                            <div class="cmb-wrap" id="f-standard"></div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                                    <label style="margin-bottom:0;">Size <span class="req">*</span></label>
+                                    <button type="button" class="btn btn-sm" onclick="window._triggerAddSize && window._triggerAddSize()" style="font-size:10px; padding: 2px 6px; background: rgba(96, 165, 250, 0.1); color: #60A5FA; border: none;">+ Add Size</button>
+                                </div>
+                                <div class="cmb-wrap" id="f-size"></div>
+                            </div>
+                            <div class="form-group" id="length-group" style="display:none;">
+                                <label>Length (mm) <span class="req">*</span></label>
+                                <input type="number" id="f-length" min="5" max="500" step="1" placeholder="e.g. 40" />
+                            </div>
+                        </div>
+
+                        <div class="form-section-label">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                            Material
+                        </div>
+
+                        <div class="form-group">
+                            <label>Type <span class="req">*</span></label>
+                            <select id="f-materialType" required>
+                                <option value="">— select —</option>
+                                <option value="steel">Carbon Steel</option>
+                                <option value="stainless">Stainless Steel</option>
+                                <option value="brass">Brass</option>
+                                <option value="aluminium">Aluminium</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                                <label style="margin-bottom:0;">Grade / Class <span class="req">*</span></label>
+                                <button type="button" class="btn btn-sm" id="btn-add-grade" style="font-size:10px; padding: 2px 6px; background: rgba(96, 165, 250, 0.1); color: #60A5FA; border: none;">+ Add</button>
+                            </div>
+                            <div class="cmb-wrap" id="f-materialGrade"></div>
+                        </div>
+
+                        <div class="form-section-label">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg>
+                            Surface Finish
+                        </div>
+
+                        <div class="form-group">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                                <label style="margin-bottom:0;">Plating / Treatment <span class="req">*</span></label>
+                                <button type="button" class="btn btn-sm" id="btn-add-finish" style="font-size:10px; padding: 2px 6px; background: rgba(96, 165, 250, 0.1); color: #60A5FA; border: none;">+ Add</button>
+                            </div>
+                            <div class="cmb-wrap" id="f-plating"></div>
+                        </div>
+
+                        <div class="form-section-label">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            Order Details
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Quantity (pcs) <span class="req">*</span></label>
+                                <input type="number" id="f-quantity" min="1" value="1000" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Packaging</label>
+                                <select id="f-packaging">
+                                    <option value="bulk">Bulk (Poly Bag)</option>
+                                    <option value="box">Box (per 1000 pcs)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-section-label">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                            Shipping & Incoterm
+                        </div>
+
+                        <div class="form-group">
+                            <label>Incoterm <span class="req">*</span></label>
+                            <select id="f-incoterm" required>
+                                <option value="">— select —</option>
+                                <option value="EXW">EXW — Ex Works (factory gate)</option>
+                                <option value="FOB">FOB — Free on Board</option>
+                                <option value="CIF">CIF — Cost, Insurance, Freight</option>
+                                <option value="DAP">DAP — Delivered at Place</option>
+                                <option value="DDP">DDP — Delivered Duty Paid</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row" id="destination-freight-row" style="display:none;">
+                            <div class="form-group" id="destination-group">
+                                <label>Destination <span class="req">*</span></label>
+                                <select id="f-destination">
+                                    <option value="EU">🇪🇺 Europe (EU)</option>
+                                    <option value="UK">🇬🇧 United Kingdom</option>
+                                    <option value="US">🇺🇸 United States</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="freight-mode-group" style="display:none;">
+                                <label>Freight Mode</label>
+                                <select id="f-freightMode">
+                                    <option value="sea_lcl">Sea LCL</option>
+                                    <option value="sea_fcl">Sea FCL</option>
+                                    <option value="air">✈ Air Freight</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-section-label">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            Quote Currency
+                        </div>
+
+                        <div class="currency-toggle">
+                            <label class="currency-option">
+                                <input type="radio" name="currency" value="EUR" checked />
+                                <span class="cur-flag">🇪🇺</span> EUR €
+                            </label>
+                            <label class="currency-option">
+                                <input type="radio" name="currency" value="USD" />
+                                <span class="cur-flag">🇺🇸</span> USD $
+                            </label>
+                            <label class="currency-option">
+                                <input type="radio" name="currency" value="GBP" />
+                                <span class="cur-flag">🇬🇧</span> GBP £
+                            </label>
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- Right: Breakdown -->
+                <div class="calc-breakdown-panel">
+                    <div id="calc-breakdown">
+                        <div class="breakdown-placeholder">
+                            <div class="placeholder-icon">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="4" y="2" width="16" height="20" rx="2"/>
+                                    <line x1="8" y1="6" x2="16" y2="6"/>
+                                    <line x1="8" y1="10" x2="14" y2="10"/>
+                                    <line x1="8" y1="14" x2="12" y2="14"/>
+                                </svg>
+                            </div>
+                            <h3>Ready to calculate</h3>
+                            <p>Select your product, material, finish, and shipping terms on the left to generate an instant bottom-up price breakdown.</p>
+                            <div class="placeholder-tips">
+                                <div class="tip-item">
+                                    <span class="tip-dot">1</span> Choose product type & size
+                                </div>
+                                <div class="tip-item">
+                                    <span class="tip-dot">2</span> Select material & grade
+                                </div>
+                                <div class="tip-item">
+                                    <span class="tip-dot">3</span> Set incoterm & destination
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ── Reverse Calculator ─────────────────────────────────────────── -->
+        <section id="screen-reverse-calculator" class="screen">
+            <div class="screen-header">
+                <div>
+                    <h1>Reverse Calculator</h1>
+                    <div class="text-muted" style="font-size:13px; margin-top:2px;">Target final price -> Allowable manufacturing cost</div>
+                </div>
+                <div class="header-actions">
+                    <span id="rev-calc-status" class="calc-status-badge"></span>
+                </div>
+            </div>
+            <div class="calculator-layout">
+                <!-- Left: Inputs -->
+                <div class="calc-inputs card">
+                    <form id="rev-calc-form" autocomplete="off" onsubmit="return false;">
+                        <div class="form-section-label">Target Customer Price</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Target Price (per pc) <span class="req">*</span></label>
+                                <input type="number" id="rf-targetPrice" step="0.0001" placeholder="e.g. 0.0450" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Currency</label>
+                                <select id="rf-currency">
+                                    <option value="EUR">EUR €</option>
+                                    <option value="USD">USD $</option>
+                                    <option value="GBP">GBP £</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-section-label">Order Details</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Weight per piece (kg) <span class="req">*</span></label>
+                                <input type="number" id="rf-weight" step="0.000001" placeholder="e.g. 0.021" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Quantity (pcs) <span class="req">*</span></label>
+                                <input type="number" id="rf-qty" value="1000" required />
+                            </div>
+                        </div>
+
+                        <div class="form-section-label">Incoterm & Delivery</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Incoterm <span class="req">*</span></label>
+                                <select id="rf-incoterm" required>
+                                    <option value="">— select —</option>
+                                    <option value="EXW">EXW</option>
+                                    <option value="FOB">FOB</option>
+                                    <option value="CIF">CIF</option>
+                                    <option value="DAP">DAP</option>
+                                    <option value="DDP">DDP</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="rev-dest-group" style="display:none;">
+                                <label>Destination</label>
+                                <select id="rf-destination">
+                                    <option value="EU">🇪🇺 Europe</option>
+                                    <option value="UK">🇬🇧 UK</option>
+                                    <option value="US">🇺🇸 US</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group" id="rev-freight-group" style="display:none;">
+                            <label>Freight Mode</label>
+                            <select id="rf-freightMode">
+                                <option value="sea_lcl">Sea LCL</option>
+                                <option value="sea_fcl">Sea FCL</option>
+                                <option value="air">Air</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Right: Breakdown -->
+                <div class="calc-breakdown-panel">
+                    <div id="rev-calc-breakdown">
+                        <div class="breakdown-placeholder">
+                            <div class="placeholder-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="4" y="2" width="16" height="20" rx="2"/>
+                                    <line x1="8" y1="6" x2="16" y2="6"/>
+                                </svg>
+                            </div>
+                            <h3>Ready to calculate</h3>
+                            <p>Enter the target customer price and order details to see what manufacturing cost you need to achieve.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Materials ──────────────────────────────────────────────────── -->
+        <section id="screen-materials" class="screen">
+            <div class="screen-header">
+                <div>
+                    <h1>Materials</h1>
+                    <div class="text-muted" style="font-size:13px; margin-top:2px;">Raw material rates — click any rate to edit inline</div>
+                </div>
+                <button class="btn btn-primary" id="btn-add-material">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add Material
+                </button>
+            </div>
+            <div class="card">
+                <div id="materials-table-container">
+                    <div class="loading">Loading…</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Product Types ──────────────────────────────────────────────── -->
+        <section id="screen-product-types" class="screen">
+            <div class="screen-header">
+                <div>
+                    <h1>Product Types</h1>
+                    <div class="text-muted" style="font-size:13px; margin-top:2px;">Manage product types, standards, and dimensional data for weight calculation</div>
+                </div>
+            </div>
+            <div class="tab-bar" id="pt-tab-bar">
+                <button class="tab-btn active" data-pt-tab="types">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                    Product Types
+                </button>
+                <button class="tab-btn" data-pt-tab="standards">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    Standards &amp; Sizes
+                </button>
+            </div>
+            <div class="card" style="border-top-left-radius:0; margin-top:0;">
+                <div id="pt-pane-types" class="tab-pane active">
+                    <div class="loading">Loading…</div>
+                </div>
+                <div id="pt-pane-standards" class="tab-pane">
+                    <div class="loading">Loading…</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Settings ───────────────────────────────────────────────────── -->
+        <section id="screen-settings" class="screen">
+            <div class="screen-header">
+                <div>
+                    <h1>Settings</h1>
+                    <div class="text-muted" style="font-size:13px; margin-top:2px;">Configure overheads, freight rates, exchange rates, and more</div>
+                </div>
+            </div>
+            <div class="tab-bar">
+                <button class="tab-btn active" data-tab="overheads">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+                    Overheads
+                </button>
+                <button class="tab-btn" data-tab="freight">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                    Freight Rates
+                </button>
+                <button class="tab-btn" data-tab="currency">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><line x1="12" y1="6" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="18"/></svg>
+                    Currency
+                </button>
+                <button class="tab-btn" data-tab="plating">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg>
+                    Plating Rates
+                </button>
+                <button class="tab-btn" data-tab="processes">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+                    Processes
+                </button>
+                <button class="tab-btn" data-tab="backup">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Backup
+                </button>
+            </div>
+            <div class="card" style="border-top-left-radius:0; margin-top:0;">
+                <div id="tab-overheads" class="tab-pane active"><div class="loading">Loading…</div></div>
+                <div id="tab-freight"   class="tab-pane"><div class="loading">Loading…</div></div>
+                <div id="tab-currency"  class="tab-pane"><div class="loading">Loading…</div></div>
+                <div id="tab-plating"   class="tab-pane"><div class="loading">Loading…</div></div>
+                <div id="tab-processes" class="tab-pane"><div class="loading">Loading…</div></div>
+                <div id="tab-backup"    class="tab-pane"><div class="loading">Loading…</div></div>
+            </div>
+        </section>
+
+        <!-- ── History ────────────────────────────────────────────────────── -->
+        <section id="screen-history" class="screen">
+            <div class="screen-header">
+                <div>
+                    <h1>Calculation History</h1>
+                    <div class="text-muted" style="font-size:13px; margin-top:2px;">Click any row to view full cost breakdown</div>
+                </div>
+                <button class="btn btn-secondary" id="btn-export-csv" onclick="window._exportCSV()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Export CSV
+                </button>
+            </div>
+            <div class="card" style="margin-bottom:12px; padding:12px 16px;">
+                <div class="search-wrap">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="history-search" class="search-input" placeholder="Search by product, material, notes…" />
+                </div>
+            </div>
+            <div class="card" style="padding:0; overflow:hidden;">
+                <div id="history-table-container">
+                    <div class="loading">Loading…</div>
+                </div>
+            </div>
+            <div id="history-detail" class="card hidden" style="margin-top:16px;"></div>
+        </section>
+
+    </main>
+</div>
+
+<!-- ── Toast container ──────────────────────────────────────────────────────── -->
+<div id="toast-container"></div>
+
+<!-- ── Modal ────────────────────────────────────────────────────────────────── -->
+<div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal(event)">
+    <div class="modal" id="modal-box" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <span id="modal-title"></span>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div id="modal-body"></div>
+    </div>
+</div>
+
+<script src="/js/app.js"></script>
+<script src="/js/materials-ui.js"></script>
+<script src="/js/cost-builder.js"></script>
+<script src="/js/calculator-ui.js"></script>
+<script src="/js/settings-ui.js"></script>
+<script src="/js/history-ui.js"></script>
+<script src="/js/product-types-ui.js"></script>
+<script src="/js/reverse-calculator-ui.js"></script>
+
+</body>
+</html>
